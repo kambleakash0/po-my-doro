@@ -32,9 +32,9 @@ A modern browser extension designed to boost your productivity using the Pomodor
 - **Audio Notifications**
   - Subtle clock sounds, pre-end warnings, and completion chimes managed reliably via an offscreen document.
 - **Rich History & Analytics**
-  - Day, week, and month views. Visual timeline differentiating session types. Automatically categorizes by completed and paused states.
+  - Day, week, and month views. Visual timeline differentiating session types. Automatically categorizes by completed and paused states. History is kept for 365 days; older entries are removed automatically.
 - **Offline First & Private**
-  - All data is stored locally in `chrome.storage.local`. Supports JSON export/import for device migration without data loss.
+  - All data is stored locally in `chrome.storage.local`. Export your history to a JSON file and import it on another device; imports merge with the history already there (settings are not imported).
 
 ## Installation
 
@@ -54,20 +54,25 @@ Install directly from the [Chrome Web Store](https://chromewebstore.google.com/d
 
 1. Click the extension icon in your browser toolbar to open the popup.
 2. **Start Timer**: Click the Play button to begin tracking.
-3. **Toggle Mode**: Use the switch below the timer to swap between Normal and Focused modes.
-4. **Customize**: Access the Settings tab to adjust durations, pre-end warning times, and audio preferences.
+3. **Toggle Mode**: Use the switch above the clock to swap between Normal and Focused modes.
+4. **Customize**: Access the Settings tab to adjust durations and the pre-end warning time, or manage your data (export, import, reset).
 
 > [!TIP]  
 > The **Focused Mode** is perfect for tasks where you don't want to be interrupted by a strict break timer.
 
 > [!NOTE]  
-> Use the export/import functionality in the settings to back up your history before moving to a new machine. The smart import feature safely merges your current data.
+> Use the export/import functionality in the settings to back up your history before moving to a new machine. Import merges the sessions into your current history and skips duplicates; durations are not part of the import, so set them again on the new machine.
+
+## Development
+
+- Run the tests (Node 18+): `node --test`
+- Build the Chrome Web Store zip: `./scripts/package.sh` (writes `dist/po-my-doro-v<version>.zip`)
 
 ## Tech Stack
 
 - **Manifest V3**: Modern browser extension architecture (supported by Google Chrome and all Chromium-based browsers).
 - **Vanilla JS**: Lightweight implementation without heavy frameworks.
-- **Chrome APIs**: Uses `storage`, `alarms`, `offscreen`, and `runtime` APIs.
+- **Chrome APIs**: Uses `storage`, `alarms`, `notifications`, `offscreen`, and `runtime` APIs.
 
 ## Contributing
 
