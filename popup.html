@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="popup.css">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -19,9 +18,8 @@
 
     <div class="content">
       <!-- Timer Tab -->
-      <div id="tab-timer" class="tab-content active" style="position:relative;">
-        <!-- Info Button -->
-        <button id="btn-info" style="position:absolute; top:-10px; right:10px; z-index:10; background:none; border:none; cursor:pointer; color:#888; padding:5px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition: color 0.2s;" title="Info & Options Guide">
+      <div id="tab-timer" class="tab-content active">
+        <button id="btn-info" class="info-btn" title="Info & Options Guide">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -29,14 +27,12 @@
           </svg>
         </button>
 
-        <!-- Mode Toggle -->
-        <div class="mode-toggle-container" style="text-align:center; padding-top:10px;">
+        <div class="mode-toggle-container">
           <label class="switch">
             <input type="checkbox" id="mode-toggle">
             <span class="slider round"></span>
           </label>
-          <div style="margin-top:5px; font-size:12px; color:#aaa; font-weight:bold;"><span id="mode-label">Normal
-              Mode</span></div>
+          <div class="mode-label"><span id="mode-label">Normal Mode</span></div>
         </div>
 
         <div class="clock-container">
@@ -59,7 +55,7 @@
 
       <!-- Recap Tabs -->
       <div id="tab-day" class="tab-content">
-        <div id="day-timeline" class="timeline" style="border:none; padding-top:0;"></div>
+        <div id="day-timeline"></div>
       </div>
 
       <div id="tab-week" class="tab-content">
@@ -67,39 +63,43 @@
       </div>
 
       <div id="tab-month" class="tab-content">
-        <div id="tab-month"></div>
+        <div id="month-chart"></div>
       </div>
 
       <!-- Settings Tab -->
       <div id="tab-settings" class="tab-content">
-        <h3>Durations (minutes)</h3>
-        <div class="setting-row">
-          <label>Work</label>
-          <input type="number" id="sets-work" min="1">
+        <div id="settings-durations">
+          <h3>Durations (minutes)</h3>
+          <div class="setting-row">
+            <label for="sets-work">Work</label>
+            <input type="number" id="sets-work" min="1" max="240" step="1">
+          </div>
+          <div class="setting-row">
+            <label for="sets-pre-end">Pre-end Delta (min)</label>
+            <input type="number" id="sets-pre-end" min="1" max="60" step="1">
+          </div>
+          <div class="setting-row">
+            <label for="sets-short">Short Break (min)</label>
+            <input type="number" id="sets-short" min="1" max="120" step="1">
+          </div>
+          <div class="setting-row">
+            <label for="sets-long">Long Break (min)</label>
+            <input type="number" id="sets-long" min="1" max="120" step="1">
+          </div>
+          <button id="btn-save" class="primary">Save Settings</button>
+          <p id="save-status" class="status" role="status"></p>
         </div>
-        <div class="setting-row">
-          <label>Pre-end Delta (min)</label>
-          <input type="number" id="sets-pre-end" min="1" value="1">
-        </div>
-        <div class="setting-row">
-          <label>Short Break (min)</label>
-          <input type="number" id="sets-short" min="1">
-        </div>
-        <div class="setting-row">
-          <label>Long Break (min)</label>
-          <input type="number" id="sets-long" min="1">
-        </div>
-        <button id="btn-save" class="primary">Save Settings</button>
 
-        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #444;">
+        <hr class="divider">
 
         <h3>Data Management</h3>
-        <div style="margin-bottom:10px; display:flex; gap:10px;">
-          <button id="btn-export" style="flex:1; background:#1976d2;">Export Data</button>
-          <button id="btn-import-trigger" style="flex:1; background:#388e3c;">Import Data</button>
-          <input type="file" id="file-import" accept=".json" style="display:none">
+        <div class="data-buttons">
+          <button id="btn-export" class="btn-blue">Export Data</button>
+          <button id="btn-import-trigger" class="btn-green">Import Data</button>
+          <input type="file" id="file-import" accept=".json" class="hidden">
         </div>
-        <button id="btn-reset-history" style="background:#d32f2f; width:100%">Reset History (Clear All)</button>
+        <button id="btn-reset-history" class="btn-red">Reset History (Clear All)</button>
+        <p id="data-status" class="status" role="status"></p>
       </div>
     </div>
   </div>
