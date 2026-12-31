@@ -15,12 +15,24 @@ Use the [GitHub issue tracker](../../issues) to report bugs or request features.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/akash/po-my-doro.git
+   git clone https://github.com/kambleakash0/po-my-doro.git
    ```
 2. Open your Chromium-based browser and navigate to `chrome://extensions`
 3. Enable **Developer Mode**
 4. Click **Load unpacked** and select the repo directory
 5. Make your changes — the popup reloads automatically when you reopen it. For `background.js` changes, click the reload button on the extension card.
+
+## Testing
+
+Run the tests with Node 18+:
+
+```bash
+node --test
+```
+
+## Packaging
+
+Build the Chrome Web Store zip with `./scripts/package.sh`. It writes `dist/po-my-doro-v<version>.zip`.
 
 ## Pull Request Process
 

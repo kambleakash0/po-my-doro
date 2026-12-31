@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** March 2026
+**Last updated:** December 2026
 
 ## Data Collection
 
@@ -12,7 +12,11 @@ All data (timer settings, session history) is stored locally on your device usin
 
 ## Third-Party Services
 
-Po-My-Doro does not connect to any external servers or third-party services.
+Po-My-Doro does not connect to any external servers or third-party services. Fonts and sounds are bundled with the extension, so it makes no network requests at all.
+
+## Data Retention
+
+Session history older than 365 days is deleted automatically.
 
 ## Data Export
 
